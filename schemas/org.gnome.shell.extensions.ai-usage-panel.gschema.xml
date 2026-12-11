@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.ai-usage-panel" path="/org/gnome/shell/extensions/ai-usage-panel/">
+    <key name="providers" type="as">
+      <default>['claude', 'codex', 'agy']</default>
+      <summary>Providers enabled in the panel</summary>
+    </key>
+    <key name="panel-position" type="s">
+      <choices>
+        <choice value="left"/>
+        <choice value="center"/>
+        <choice value="right"/>
+      </choices>
+      <default>'left'</default>
+      <summary>Position in the top bar</summary>
+    </key>
+    <key name="show-names" type="b">
+      <default>true</default>
+      <summary>Show provider names next to icons</summary>
+    </key>
+    <key name="refresh-minutes" type="i">
+      <range min="3" max="60"/>
+      <default>5</default>
+      <summary>Minutes between quota checks</summary>
+    </key>
+    <key name="cursor-email" type="s">
+      <default>''</default>
+      <summary>Team member email for the Cursor spending report</summary>
+    </key>
+    <key name="keyring-revision" type="u">
+      <default>0</default>
+      <summary>Change notification for API keys stored in the system keyring</summary>
+    </key>
+  </schema>
+</schemalist>

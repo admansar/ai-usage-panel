@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+*.shell-extension.zip
+gschemas.compiled

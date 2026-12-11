@@ -1,0 +1,31 @@
+.ai-usage-meters {
+    spacing: 12px;
+}
+
+.ai-usage-meter {
+    spacing: 5px;
+}
+
+.ai-usage-dial {
+    width: 20px;
+    height: 20px;
+}
+
+.ai-usage-details {
+    min-width: 252px;
+    spacing: 4px;
+}
+
+.ai-usage-provider-title {
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.ai-usage-quota-row {
+    spacing: 16px;
+}
+
+.ai-usage-secondary {
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.62);
+}
