@@ -81,7 +81,17 @@ For **Cursor** or **OpenRouter**, you also need a desktop keyring and libsecret 
 
 This repository tree is **v4** (`version: 4`, GNOME Shell **46–51**).
 
-> **Note on older `v1.0.0` downloads:** Check [GitHub Releases](https://github.com/admansar/ai-usage-panel/releases) before assuming a prebuilt ZIP matches this README. The older downloadable **`v1.0.0`** asset (`version: 1`) targets **GNOME Shell 50 only** and predates the v4 visual refresh, card dropdown, split rings, window filters, per-provider views, and most preferences documented here. To run v4 from this source tree, build and install the ZIP below.
+### Install and enable with curl
+
+Run this in a terminal on your GNOME desktop. It downloads the installer before running it, installs the current version for your user, and enables it. No Git clone or `sudo` needed. You need curl, Python 3.10+, and the `gnome-extensions` and `glib-compile-schemas` commands. [Review the installer](install.sh) before running it.
+
+```sh
+( installer=$(mktemp) && trap 'rm -f -- "$installer"' EXIT && curl -q -fsSL --proto '=https' --proto-redir '=https' -o "$installer" https://raw.githubusercontent.com/admansar/ai-usage-panel/main/install.sh && sh "$installer" )
+```
+
+If GNOME needs to reload the extension after a fresh install or upgrade, sign out and back in. If you have disabled user extensions globally, turn them back on in the Extensions app, then follow [Enable and open Preferences](#enable-and-open-preferences). The installer does not restart your session or sign you in to any provider. To update later, run the same command.
+
+> **Older `v1.0.0` release:** The downloadable asset on [GitHub Releases](https://github.com/admansar/ai-usage-panel/releases) targets **GNOME Shell 50 only** and predates the v4 design shown here. Use the curl installer above or build from source to get v4.
 
 ### Build and install v4 from source
 
