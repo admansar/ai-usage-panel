@@ -11,6 +11,7 @@ import math
 import os
 from pathlib import Path
 import selectors
+import signal
 import subprocess
 import sys
 import time
@@ -160,9 +161,28 @@ def codex_limits():
                 except subprocess.TimeoutExpired:
                     process.kill()
 
+    return codex_quota(data)
+
+
+def codex_window_label(minutes, slot_label):
+    # The duration is nullable. Only then does the slot decide the label.
+    if minutes is None:
+        return slot_label
+    if minutes == 300:
+        return "5-hour window"
+    if minutes == 10080:
+        return "Weekly window"
+    for size, unit in ((1440, "day"), (60, "hour"), (1, "minute")):
+        if minutes > 0 and minutes % size == 0:
+            return f"{minutes // size}-{unit} window"
+    return "Usage window"
+
+
+def codex_quota(data):
     periods = (("primary", "5-hour window"), ("secondary", "Weekly window"))
     return [
-        Limit(label, remaining(100 - item["usedPercent"]), timestamp(item.get("resetsAt")))
+        Limit(codex_window_label(item.get("windowDurationMins"), label),
+              remaining(100 - item["usedPercent"]), timestamp(item.get("resetsAt")))
         for key, label in periods if (item := data.get(key))
     ]
 
@@ -346,7 +366,13 @@ def collect(provider, auth_only, settings=None):
     return result
 
 
+def terminate(_signum, _frame):
+    # Exit through the subprocess cleanup paths when GNOME pauses polling.
+    raise SystemExit(128 + signal.SIGTERM)
+
+
 def main():
+    signal.signal(signal.SIGTERM, terminate)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("provider", choices=[*PROVIDERS, *sorted(KEY_PROVIDERS)])
     parser.add_argument("--auth-only", action="store_true")

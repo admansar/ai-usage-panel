@@ -2,8 +2,8 @@
   "uuid": "ai-usage-panel@admansar.github.com",
   "name": "AI Usage Panel",
   "description": "Monitor AI quotas and spending in one top-bar menu.",
-  "version": 1,
-  "shell-version": ["50"],
+  "version": 4,
+  "shell-version": ["46", "47", "48", "49", "50", "51"],
   "url": "https://github.com/admansar/ai-usage-panel",
   "settings-schema": "org.gnome.shell.extensions.ai-usage-panel"
 }

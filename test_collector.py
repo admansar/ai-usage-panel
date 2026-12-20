@@ -3,10 +3,24 @@
 import unittest
 from unittest.mock import patch
 
-from collector import collect, copilot_quota, cursor_quota, openrouter_quota, UsageError
+from collector import codex_quota, collect, copilot_quota, cursor_quota, openrouter_quota, UsageError
 
 
 class QuotaTests(unittest.TestCase):
+    def test_codex_labels_windows_by_duration_rather_than_slot(self):
+        def labels(primary, secondary):
+            return [limit.label for limit in codex_quota({
+                "primary": {"usedPercent": 10, **primary},
+                "secondary": {"usedPercent": 20, **secondary},
+            })]
+
+        self.assertEqual(labels({"windowDurationMins": 10080}, {"windowDurationMins": 300}),
+                         ["Weekly window", "5-hour window"])
+        self.assertEqual(labels({"windowDurationMins": 900}, {"windowDurationMins": 43200}),
+                         ["15-hour window", "30-day window"])
+        self.assertEqual(labels({}, {"windowDurationMins": None}),
+                         ["5-hour window", "Weekly window"])
+
     def test_copilot_handles_exhausted_and_unlimited_windows(self):
         limits = copilot_quota({
             "quota_reset_date_utc": "2027-01-01T00:00:00Z",

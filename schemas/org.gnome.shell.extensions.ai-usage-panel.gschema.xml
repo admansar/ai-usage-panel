@@ -5,6 +5,14 @@
       <default>['claude', 'codex', 'agy']</default>
       <summary>Providers enabled in the panel</summary>
     </key>
+    <key name="provider-order" type="as">
+      <default>[]</default>
+      <summary>Preferred provider order in the top bar and dropdown; providers not listed follow in default order</summary>
+    </key>
+    <key name="provider-quota-views" type="a{ss}">
+      <default>@a{ss} {}</default>
+      <summary>Per-provider top-bar quota view, by provider id; a missing or invalid entry inherits quota-policy</summary>
+    </key>
     <key name="panel-position" type="s">
       <choices>
         <choice value="left"/>
@@ -15,13 +23,211 @@
       <summary>Position in the top bar</summary>
     </key>
     <key name="show-names" type="b">
-      <default>true</default>
+      <default>false</default>
       <summary>Show provider names next to icons</summary>
+    </key>
+    <key name="adaptive-names" type="b">
+      <default>false</default>
+      <summary>Hide provider names when four or more meters are displayed</summary>
+    </key>
+    <key name="overflow-lowest" type="b">
+      <default>false</default>
+      <summary>Show only the lowest meters and a count of the others</summary>
+    </key>
+    <key name="overflow-count" type="i">
+      <range min="1" max="5"/>
+      <default>2</default>
+      <summary>Meters kept when only the lowest are shown; at most one fewer than the supported providers</summary>
+    </key>
+    <key name="compact-spend" type="b">
+      <default>false</default>
+      <summary>Omit the ring for spending without a quota percentage</summary>
+    </key>
+    <key name="show-fallback-indicator" type="b">
+      <default>false</default>
+      <summary>Keep a neutral indicator when no provider can be shown</summary>
+    </key>
+    <key name="quota-policy" type="s">
+      <choices>
+        <choice value="lowest"/>
+        <choice value="first"/>
+        <choice value="five-hour"/>
+        <choice value="weekly"/>
+        <choice value="both"/>
+      </choices>
+      <default>'lowest'</default>
+      <summary>Which quota windows each top-bar meter shows</summary>
+    </key>
+    <key name="quota-fallback" type="s">
+      <choices>
+        <choice value="lowest"/>
+        <choice value="first"/>
+        <choice value="none"/>
+      </choices>
+      <default>'lowest'</default>
+      <summary>What to show when none of the chosen quota windows is available</summary>
+    </key>
+    <key name="panel-show-five-hour" type="b">
+      <default>true</default>
+      <summary>Allow 5-hour windows in the top bar</summary>
+    </key>
+    <key name="panel-show-weekly" type="b">
+      <default>true</default>
+      <summary>Allow weekly windows in the top bar</summary>
+    </key>
+    <key name="panel-show-other" type="b">
+      <default>true</default>
+      <summary>Allow other windows and budgets in the top bar</summary>
+    </key>
+    <key name="menu-show-five-hour" type="b">
+      <default>true</default>
+      <summary>List 5-hour windows in the dropdown</summary>
+    </key>
+    <key name="menu-show-weekly" type="b">
+      <default>true</default>
+      <summary>List weekly windows in the dropdown</summary>
+    </key>
+    <key name="menu-show-other" type="b">
+      <default>true</default>
+      <summary>List other windows and budgets in the dropdown</summary>
+    </key>
+    <key name="panel-show-logos" type="b">
+      <default>true</default>
+      <summary>Show provider logos in the top bar</summary>
+    </key>
+    <key name="panel-show-rings" type="b">
+      <default>true</default>
+      <summary>Show quota rings in the top bar</summary>
+    </key>
+    <key name="panel-ring-size" type="i">
+      <range min="16" max="28"/>
+      <default>22</default>
+      <summary>Quota ring diameter in the top bar, in logical pixels</summary>
+    </key>
+    <key name="panel-logo-size" type="i">
+      <range min="8" max="28"/>
+      <default>14</default>
+      <summary>Logo size in the top bar, in logical pixels</summary>
+    </key>
+    <key name="panel-show-values" type="b">
+      <default>true</default>
+      <summary>Show percentages and "Unlimited" in the top bar</summary>
+    </key>
+    <key name="panel-show-spend" type="b">
+      <default>true</default>
+      <summary>Show amounts in the top bar when no percentage is reported</summary>
+    </key>
+    <key name="panel-show-five-hour-tag" type="b">
+      <default>true</default>
+      <summary>Show the 5h tag in the top bar when window tags are on</summary>
+    </key>
+    <key name="panel-show-weekly-tag" type="b">
+      <default>true</default>
+      <summary>Show the wk tag in the top bar when window tags are on</summary>
+    </key>
+    <key name="panel-show-monthly-tag" type="b">
+      <default>true</default>
+      <summary>Show the mo tag in the top bar when window tags are on</summary>
+    </key>
+    <key name="panel-show-model-group" type="b">
+      <default>false</default>
+      <summary>Show the Antigravity model group in the top bar when window tags are on</summary>
+    </key>
+    <key name="menu-show-window-labels" type="b">
+      <default>true</default>
+      <summary>Show window names in the dropdown</summary>
+    </key>
+    <key name="menu-show-values" type="b">
+      <default>true</default>
+      <summary>Show percentages and "Unlimited" in the dropdown</summary>
+    </key>
+    <key name="menu-show-spend" type="b">
+      <default>true</default>
+      <summary>Show amounts in the dropdown</summary>
+    </key>
+    <key name="show-window-tags" type="b">
+      <default>true</default>
+      <summary>Show short window tags such as 5h, wk, or mo in the top bar</summary>
+    </key>
+    <key name="grayscale-exhausted" type="b">
+      <default>true</default>
+      <summary>Use a grayscale logo for an exhausted quota</summary>
+    </key>
+    <key name="dash-unlimited-ring" type="b">
+      <default>true</default>
+      <summary>Draw a dashed ring around unlimited quotas</summary>
+    </key>
+    <key name="low-quota-indicator" type="b">
+      <default>true</default>
+      <summary>Mark low quotas in the top bar</summary>
+    </key>
+    <key name="menu-low-quota-indicator" type="b">
+      <default>true</default>
+      <summary>Mark low quotas in the dropdown</summary>
+    </key>
+    <key name="low-quota-migrated" type="b">
+      <default>false</default>
+      <summary>Internal marker: the one-time low quota mark migration has run</summary>
+    </key>
+    <key name="menu-show-model-group" type="b">
+      <default>true</default>
+      <summary>Unused since version 4; kept for settings compatibility</summary>
+    </key>
+    <key name="low-quota-threshold" type="i">
+      <range min="1" max="99"/>
+      <default>20</default>
+      <summary>Remaining percentage at or below which a quota is low</summary>
+    </key>
+    <key name="show-left-suffix" type="b">
+      <default>true</default>
+      <summary>Add "left" after percentages in the menu</summary>
+    </key>
+    <key name="show-reset-countdown" type="b">
+      <default>true</default>
+      <summary>Show time remaining until a reset in the menu</summary>
+    </key>
+    <key name="show-reset-time" type="b">
+      <default>true</default>
+      <summary>Show the reset date and time in the menu</summary>
+    </key>
+    <key name="show-updated-time" type="b">
+      <default>true</default>
+      <summary>Show the age of each provider's quota data in the menu</summary>
+    </key>
+    <key name="show-refresh-errors" type="b">
+      <default>true</default>
+      <summary>Show refresh errors in the menu</summary>
+    </key>
+    <key name="show-stale-marker" type="b">
+      <default>true</default>
+      <summary>Mark top-bar data older than two refresh intervals after a refresh fails</summary>
+    </key>
+    <key name="show-signed-out" type="b">
+      <default>false</default>
+      <summary>List signed-out providers in the menu</summary>
+    </key>
+    <key name="show-cooldown" type="b">
+      <default>true</default>
+      <summary>Explain when Refresh usage is unavailable</summary>
+    </key>
+    <key name="automatic-refresh" type="b">
+      <default>true</default>
+      <summary>Check quotas automatically while the screen is active and unlocked</summary>
+    </key>
+    <key name="refresh-seconds" type="i">
+      <range min="30" max="86400"/>
+      <default>180</default>
+      <summary>Seconds between automatic quota checks</summary>
+    </key>
+    <key name="manual-cooldown-seconds" type="i">
+      <range min="0" max="86400"/>
+      <default>10</default>
+      <summary>Seconds between manual refreshes, not counting provider-requested delays</summary>
     </key>
     <key name="refresh-minutes" type="i">
       <range min="3" max="60"/>
       <default>5</default>
-      <summary>Minutes between quota checks</summary>
+      <summary>Legacy refresh interval for settings migration</summary>
     </key>
     <key name="cursor-email" type="s">
       <default>''</default>

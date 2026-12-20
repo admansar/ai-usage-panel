@@ -1,31 +1,139 @@
 .ai-usage-meters {
-    spacing: 12px;
+    spacing: 10px;
 }
 
 .ai-usage-meter {
+    spacing: 8px;
+}
+
+.ai-usage-meter-grouped {
+    padding: 1px 8px;
+    margin: 2px 0;
+    border-radius: 99px;
+    background-color: rgba(128, 128, 128, 0.16);
+}
+
+.ai-usage-slot {
     spacing: 5px;
 }
 
-.ai-usage-dial {
-    width: 20px;
-    height: 20px;
+.ai-usage-group-tag {
+    font-size: 0.85em;
+    opacity: 0.78;
 }
 
-.ai-usage-details {
-    min-width: 252px;
+/* A split ring's 5-hour and weekly values, on one line. */
+.ai-usage-paired-values {
     spacing: 4px;
+}
+
+.ai-usage-pair-separator {
+    font-size: 0.85em;
+    opacity: 0.55;
+}
+
+.popup-menu-item.ai-usage-header-item {
+    padding: 2px 6px 8px 6px;
+    spacing: 0;
+    background-color: transparent;
+}
+
+.ai-usage-header {
+    min-width: 296px;
+    spacing: 12px;
+}
+
+.ai-usage-header-title {
+    font-size: 1.05em;
+    font-weight: bold;
+}
+
+.ai-usage-header-actions {
+    spacing: 6px;
+}
+
+.ai-usage-icon-button {
+    padding: 7px;
+    border-radius: 99px;
+    background-color: rgba(128, 128, 128, 0.14);
+    transition-duration: 120ms;
+}
+
+.ai-usage-icon-button:hover,
+.ai-usage-icon-button:focus {
+    background-color: rgba(128, 128, 128, 0.28);
+}
+
+.ai-usage-icon-button:active {
+    background-color: rgba(128, 128, 128, 0.36);
+}
+
+.popup-menu-item.ai-usage-card-item {
+    padding: 0;
+    spacing: 0;
+    margin: 0 2px 6px 2px;
+    background-color: transparent;
+}
+
+.ai-usage-card {
+    min-width: 296px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: rgba(128, 128, 128, 0.10);
+    border: 1px solid rgba(128, 128, 128, 0.15);
+    spacing: 7px;
+}
+
+.ai-usage-card-header {
+    spacing: 8px;
 }
 
 .ai-usage-provider-title {
     font-weight: bold;
-    margin-bottom: 3px;
+}
+
+.ai-usage-window {
+    padding: 7px 9px;
+    border-radius: 8px;
+    background-color: rgba(128, 128, 128, 0.08);
+    spacing: 4px;
 }
 
 .ai-usage-quota-row {
-    spacing: 16px;
+    spacing: 12px;
 }
 
+.ai-usage-quota-title {
+    spacing: 7px;
+}
+
+.ai-usage-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+}
+
+.ai-usage-value {
+    font-weight: bold;
+}
+
+.ai-usage-bar {
+    height: 6px;
+    margin-top: 2px;
+    margin-bottom: 1px;
+}
+
+/* No fixed color: secondary text follows the light or dark Shell theme. */
 .ai-usage-secondary {
-    font-size: 0.9em;
-    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.88em;
+}
+
+.ai-usage-low {
+    font-weight: bold;
+    color: #ffa348;
+}
+
+.ai-usage-exhausted {
+    font-weight: bold;
+    color: #ff7b63;
 }
